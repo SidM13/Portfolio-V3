@@ -265,3 +265,8 @@ Navigation updated: Experience · Education · Projects · Research · Publicati
 - Each Professional Experience card shows a workplace or campus photo from Version 4 that fades into the card; logos are unchanged (`<PhotoBackdrop>`, `src/data/photoManifest.ts`).
 - Wikimedia Commons photos are credited in the footer. The EXL and ONGC photos were supplied by Siddharth; their copyright holder is not recorded yet.
 - `scripts/verify-assets.mjs` now also checks the photo manifest.
+
+## 2026-12-29 — Campus photos on Education (requested by Siddharth)
+- Formal Education and Continuing Education (Stanford, Berkeley, SJSU) show campus photos from Version 4, all credited in the footer (Wikimedia Commons). Logos are unchanged.
+- The NYIT and Northeastern photos show the New York City and Boston campuses, not Vancouver and San Jose.
+- Formal Education cards: added space between the university name and the divider.

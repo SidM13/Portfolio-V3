@@ -6,6 +6,7 @@ import { SectionHeader } from "@/components/SectionHeader";
 import { Reveal } from "@/components/Reveal";
 import { OrganizationLogo } from "@/components/OrganizationLogo";
 import { ReviewFlag } from "@/components/ReviewFlag";
+import { PhotoBackdrop } from "@/components/PhotoBackdrop";
 import { continuing } from "@/data/education";
 import { assetsById } from "@/data/assetManifest";
 import type { ContinuingCourse } from "@/types/content";
@@ -98,8 +99,11 @@ export function ContinuingEducation() {
             <div id="cont-panel" role="tabpanel" aria-labelledby={`cont-tab-${e.id}`} tabIndex={0} className="min-w-0 px-5 py-7 focus:outline-none sm:px-8 md:px-10 md:py-10 lg:px-16 lg:py-14 2xl:px-20 2xl:py-16">
               <AnimatePresence mode="wait" initial={false}>
                 <m.div key={e.id} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.2 }}>
-                  <header className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-5">
-                    <OrganizationLogo id={e.orgId} size="xl" decorative className={assetsById[e.orgId]?.aspect === "wide" ? "lg:h-28 lg:w-52" : "lg:h-28 lg:w-28"} />
+                  <div className="group relative h-40 overflow-hidden rounded-xl sm:h-52 lg:h-64">
+                    <PhotoBackdrop orgId={e.orgId} />
+                  </div>
+                  <header className="relative -mt-12 flex flex-col items-start gap-4 px-2 sm:-mt-14 sm:flex-row sm:items-end sm:gap-5 sm:px-4">
+                    <OrganizationLogo id={e.orgId} size="xl" decorative className={cn("shadow-[0_10px_28px_-10px_rgb(14_23_41/0.55)]", assetsById[e.orgId]?.aspect === "wide" ? "lg:h-28 lg:w-52" : "lg:h-28 lg:w-28")} />
                     <div className="min-w-0">
                       <h3 className="font-display text-2xl leading-tight text-ink sm:text-3xl lg:text-[2.6rem] 2xl:text-5xl">{e.institution}</h3>
                       <p className="mt-2.5 font-mono text-xs text-muted sm:text-sm lg:text-[0.95rem]">
