@@ -3,7 +3,7 @@
  * (Formal Education, Continuing Education, Professional Experience).
  *
  * These are photos of places, never of Siddharth (CLAUDE.md §7a).
- * Every Wikimedia Commons photo is credited in the footer, as its licence requires.
+ * Every Wikimedia Commons photo is credited on the Photo credits page (linked in the footer), as its licence requires.
  * WebP derivatives (≤1280px, q78); masters are the JPGs in the Version 4 repo SidM13/version4.
  */
 import nyit from "@/assets/photos/campus/nyit.webp";

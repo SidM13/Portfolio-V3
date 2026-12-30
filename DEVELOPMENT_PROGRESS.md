@@ -275,3 +275,7 @@ Navigation updated: Experience · Education · Projects · Research · Publicati
 - Each of the 9 articles shows its own cover image at the top of its card, fading out before the title (`src/data/publicationCovers.ts`).
 - The Publications section now uses the dark tokens in both light and dark mode.
 - `scripts/verify-assets.mjs` now also checks the cover manifest.
+
+## 2026-12-29 — Photo credits moved out of the footer (requested by Siddharth)
+- The credit paragraph is gone from the footer. Credits are now on their own page, `#/photo-credits`, linked as "Photo credits" in the footer.
+- Keep that page and link: the photos' CC BY / CC BY-SA licences require attribution.

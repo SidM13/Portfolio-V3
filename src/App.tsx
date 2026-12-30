@@ -8,6 +8,7 @@ import { HomePage } from "@/pages/HomePage";
 // Not code-split on purpose: the detail page is ~5 KB gzip, and lazy-loading it added a
 // serial network round trip on direct project links (measured: mobile LCP 3.9 s → see QA report).
 import { ProjectDetailPage } from "@/pages/ProjectDetailPage";
+import { PhotoCreditsPage } from "@/pages/PhotoCreditsPage";
 import { useHashRoute } from "@/utils/router";
 
 import { HOME_DESCRIPTION, HOME_TITLE, setPageMeta } from "@/utils/meta";
@@ -20,7 +21,7 @@ export default function App() {
   useEffect(() => {
     if (route.name === "home") {
       setPageMeta(HOME_TITLE, HOME_DESCRIPTION);
-      if (prevName.current === "project") {
+      if (prevName.current !== "home") {
         // Jump (no smooth scroll) and re-align once late layout (images, reveals) settles.
         const align = () => {
           const el = route.anchor ? document.getElementById(route.anchor) : null;
@@ -40,9 +41,11 @@ export default function App() {
   return (
     <LazyMotion features={loadMotionFeatures} strict>
     <MotionConfig reducedMotion="user">
-      <SiteLayout routeKey={route.name === "project" ? `p:${route.slug}` : "home"}>
+      <SiteLayout routeKey={route.name === "project" ? `p:${route.slug}` : route.name}>
         {route.name === "project" ? (
           <ProjectDetailPage key={route.slug} slug={route.slug} />
+        ) : route.name === "credits" ? (
+          <PhotoCreditsPage />
         ) : (
           <HomePage />
         )}

@@ -1,6 +1,6 @@
 import { navigation, profile } from "@/data/profile";
 import { Container } from "./Container";
-import { placePhotos } from "@/data/photoManifest";
+import { PHOTO_CREDITS_HREF } from "@/utils/router";
 
 export function Footer() {
   return (
@@ -21,18 +21,8 @@ export function Footer() {
           <p>{profile.location}</p>
           <p className="mt-2">© {new Date().getFullYear()} {profile.name}</p>
           <p className="mt-2"><a className="link-underline hover:text-ink" href="https://sidm13.github.io/">Portfolio V1 archive</a></p>
+          <p className="mt-2"><a className="link-underline hover:text-ink" href={PHOTO_CREDITS_HREF}>Photo credits</a></p>
         </div>
-        <p className="text-xs leading-relaxed text-muted md:col-span-12">
-          Campus and location photos via Wikimedia Commons:{" "}
-          {placePhotos.filter((ph) => ph.license).map((ph, i, arr) => (
-            <span key={ph.id}>
-              {ph.subject} — {ph.author},{" "}
-              <a className="link-underline hover:text-ink" href={ph.licenseUrl} target="_blank" rel="noopener noreferrer">{ph.license}</a>
-              {i < arr.length - 1 ? " · " : "."}
-            </span>
-          ))}{" "}
-          Photos cropped and tinted. Article images are the articles’ own cover images.
-        </p>
       </Container>
     </footer>
   );

@@ -3,13 +3,15 @@ import { useEffect, useState } from "react";
 /**
  * Minimal hash router — GitHub Pages compatible (no server rewrites needed).
  *   #/projects/<slug>  → project detail page
+ *   #/photo-credits     → photo attribution page
  *   anything else      → home page (plain #anchors scroll to sections)
  */
-export type Route = { name: "project"; slug: string } | { name: "home"; anchor: string | null };
+export type Route = { name: "project"; slug: string } | { name: "credits" } | { name: "home"; anchor: string | null };
 
 export function parseHash(hash: string): Route {
   const m = hash.match(/^#\/projects\/([a-z0-9-]+)\/?$/i);
   if (m) return { name: "project", slug: m[1].toLowerCase() };
+  if (/^#\/photo-credits\/?$/i.test(hash)) return { name: "credits" };
   const anchor = hash.startsWith("#") && hash.length > 1 && !hash.startsWith("#/") ? decodeURIComponent(hash.slice(1)) : null;
   return { name: "home", anchor };
 }
@@ -24,4 +26,5 @@ export function useHashRoute(): Route {
   return route;
 }
 
+export const PHOTO_CREDITS_HREF = "#/photo-credits";
 export const projectHref = (slug: string) => `#/projects/${slug}`;
