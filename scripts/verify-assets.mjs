@@ -2,7 +2,7 @@
 import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-const src = readFileSync("src/data/assetManifest.ts", "utf8");
+const src = ["src/data/assetManifest.ts", "src/data/photoManifest.ts"].map((f) => readFileSync(f, "utf8")).join("\n");
 const paths = [...src.matchAll(/localPath: "([^"]+)"/g)].map((m) => m[1]);
 let ok = true;
 for (const p of paths) {

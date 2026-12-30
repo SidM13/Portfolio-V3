@@ -260,3 +260,8 @@ Navigation updated: Experience · Education · Projects · Research · Publicati
 ## 2026-12-07 — Larger education panel; self-hosted FixLoop video
 - Continuing Education panel extends past the content width on xl/2xl screens (≈1250px at 1440, ≈1390px at 1920) with larger logo, type and spacing.
 - FixLoop walkthrough now self-hosted: public/videos/fixloop-walkthrough.mp4 (Siddharth's FixLoop_Marketing_Video_v3_CalmMusic.mp4, H.264/AAC 1080p, 2:02, 23.2 MB, faststart, unaltered) with a WebP poster from its first frame. YouTube embed and "Watch on YouTube" link removed. Centered play button overlay (native controls stay usable); no autoplay.
+
+## 2026-12-29 — Workplace photos on Professional Experience (requested by Siddharth)
+- Each Professional Experience card shows a workplace or campus photo from Version 4 that fades into the card; logos are unchanged (`<PhotoBackdrop>`, `src/data/photoManifest.ts`).
+- Wikimedia Commons photos are credited in the footer. The EXL and ONGC photos were supplied by Siddharth; their copyright holder is not recorded yet.
+- `scripts/verify-assets.mjs` now also checks the photo manifest.

@@ -5,6 +5,7 @@ import { SectionShell } from "@/components/Container";
 import { SectionHeader } from "@/components/SectionHeader";
 import { OrganizationLogo } from "@/components/OrganizationLogo";
 import { ReviewFlag } from "@/components/ReviewFlag";
+import { PhotoBackdrop } from "@/components/PhotoBackdrop";
 import { experience } from "@/data/experience";
 import type { ExperienceItem } from "@/types/content";
 import { cn } from "@/utils/cn";
@@ -17,10 +18,13 @@ const startYear = (period: string) => period.match(/\d{4}/)?.[0] ?? "";
 function TimelineCard({ x, open, onToggle }: { x: ExperienceItem; open: boolean; onToggle: () => void }) {
   const panelId = useId();
   return (
-    <article className={cn("card overflow-hidden transition-shadow", open && "shadow-[0_24px_48px_-28px_rgb(14_23_41/0.35)]")}>
-      <div className="flex gap-4 p-5 sm:gap-6 sm:p-7">
-        <OrganizationLogo id={x.orgId} size="lg" decorative className={x.orgId === "nex3" ? "h-16 w-28 sm:h-20 sm:w-36" : "h-16 w-16 sm:h-20 sm:w-20"} />
-        <div className="min-w-0 flex-1">
+    <article className={cn("card group overflow-hidden transition-shadow", open && "shadow-[0_24px_48px_-28px_rgb(14_23_41/0.35)]")}>
+      <div className="relative h-36 sm:h-48">
+        <PhotoBackdrop orgId={x.orgId} />
+      </div>
+      <div className="relative -mt-14 flex gap-4 px-5 pb-5 sm:-mt-16 sm:gap-6 sm:px-7 sm:pb-7">
+        <OrganizationLogo id={x.orgId} size="lg" decorative className={cn("shadow-[0_10px_28px_-10px_rgb(14_23_41/0.55)]", x.orgId === "nex3" ? "h-16 w-28 sm:h-20 sm:w-36" : "h-16 w-16 sm:h-20 sm:w-20")} />
+        <div className="min-w-0 flex-1 pt-8 sm:pt-10">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <h3 className="font-display text-[1.45rem] leading-tight text-ink sm:text-[1.75rem]">{x.role}</h3>
             <p className="font-mono text-xs text-muted">{x.period}</p>
