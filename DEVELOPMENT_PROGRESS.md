@@ -270,3 +270,8 @@ Navigation updated: Experience · Education · Projects · Research · Publicati
 - Formal Education and Continuing Education (Stanford, Berkeley, SJSU) show campus photos from Version 4, all credited in the footer (Wikimedia Commons). Logos are unchanged.
 - The NYIT and Northeastern photos show the New York City and Boston campuses, not Vancouver and San Jose.
 - Formal Education cards: added space between the university name and the divider.
+
+## 2026-12-29 — Article covers on Publications (requested by Siddharth)
+- Each of the 9 articles shows its own cover image at the top of its card, fading out before the title (`src/data/publicationCovers.ts`).
+- The Publications section now uses the dark tokens in both light and dark mode.
+- `scripts/verify-assets.mjs` now also checks the cover manifest.

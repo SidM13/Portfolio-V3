@@ -31,7 +31,7 @@ export function Footer() {
               {i < arr.length - 1 ? " · " : "."}
             </span>
           ))}{" "}
-          Photos cropped and tinted.
+          Photos cropped and tinted. Article images are the articles’ own cover images.
         </p>
       </Container>
     </footer>

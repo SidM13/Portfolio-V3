@@ -106,7 +106,7 @@ These rules are mandatory for every session, every agent and every contributor.
 ```
 src/
   assets/      logos/{universities,employers,issuers,projects} badges/certifications
-               screenshots/projects brand  photos/{campus,workplaces}  (places only — never photos of Siddharth, §7a)
+               screenshots/projects brand  photos/{campus,workplaces} covers/  (places and article covers only — never photos of Siddharth, §7a)
   components/  OrganizationLogo, Header, Footer, ThemeToggle, Reveal, SectionHeader …
   components/sections/  Hero, Affiliations, Pathways, AcademicJourney, ProfessionalJourney,
                FeaturedProjects, CaseStudies, Publications, Credentials, Contact

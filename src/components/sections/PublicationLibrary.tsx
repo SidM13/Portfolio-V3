@@ -5,6 +5,7 @@ import { SectionShell } from "@/components/Container";
 import { SectionHeader } from "@/components/SectionHeader";
 import { ReviewFlag } from "@/components/ReviewFlag";
 import { apaCitation, publicationCategories, publications } from "@/data/publications";
+import { publicationCovers } from "@/data/publicationCovers";
 import type { PublicationItem } from "@/types/content";
 import { cn } from "@/utils/cn";
 
@@ -31,6 +32,7 @@ async function copyText(text: string): Promise<boolean> {
 
 function PublicationCard({ p, onCopied }: { p: PublicationItem; onCopied: (msg: string) => void }) {
   const [copied, setCopied] = useState(false);
+  const cover = publicationCovers[p.id];
   const copy = async () => {
     const ok = await copyText(apaCitation(p));
     setCopied(ok);
@@ -39,11 +41,19 @@ function PublicationCard({ p, onCopied }: { p: PublicationItem; onCopied: (msg: 
   };
 
   return (
-    <article className="card flex h-full flex-col p-6 sm:p-7">
+    <article className="card group relative isolate flex h-full flex-col overflow-hidden p-6 sm:p-7">
+      {cover && (
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-64 overflow-hidden [mask-image:linear-gradient(to_bottom,black_40%,transparent_84%)]">
+          <img src={cover.src} alt="" width={960} height={600} loading="lazy" decoding="async"
+            className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.05] motion-reduce:transition-none" />
+          <div className="absolute inset-0 bg-card/15" />
+        </div>
+      )}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="rounded-full bg-gold/12 px-3 py-1 text-xs font-medium text-gold-ink">{p.category}</span>
-        <time dateTime={p.date} className="font-mono text-xs text-muted">{fmt.format(new Date(p.date))}</time>
+        <span className="rounded-full bg-card/85 px-3 py-1 text-xs font-medium text-gold-ink ring-1 ring-gold/30 backdrop-blur-sm">{p.category}</span>
+        <time dateTime={p.date} className="rounded-full bg-card/85 px-3 py-1 font-mono text-xs text-ink-soft backdrop-blur-sm">{fmt.format(new Date(p.date))}</time>
       </div>
+      {cover && <div aria-hidden className="h-28 sm:h-32" />}
       <h3 className="mt-4 font-display text-[1.55rem] leading-snug text-ink">{p.title}</h3>
       <p className="mt-2 text-sm text-ink-soft">{p.authors}</p>
       <p className="mt-3 flex-1 leading-relaxed text-muted">{p.description}</p>
@@ -84,7 +94,7 @@ export function PublicationLibrary() {
   }, [query, category, order]);
 
   return (
-    <SectionShell id="publications" labelledBy="publications-title">
+    <SectionShell id="publications" labelledBy="publications-title" className="dark bg-paper text-ink">
       <SectionHeader index="07" eyebrow="Publications & Thought Leadership" id="publications-title" title={<>Writing on <em className="text-gold-ink">practical AI.</em></>}>
         Co-authored industry articles and thought-leadership pieces written with Prof. Mostafa Purmehdi (NYIT) in 2026: eight published on Medium, plus an interactive article on NEX3 Studio.{" "}
         <strong className="font-medium text-ink">These are not peer-reviewed academic journal papers.</strong>
