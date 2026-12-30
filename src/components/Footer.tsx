@@ -1,6 +1,5 @@
 import { navigation, profile } from "@/data/profile";
 import { Container } from "./Container";
-import { PHOTO_CREDITS_HREF } from "@/utils/router";
 
 export function Footer() {
   return (
@@ -20,7 +19,6 @@ export function Footer() {
         <div className="text-sm text-muted md:col-span-3 md:text-right">
           <p>{profile.location}</p>
           <p className="mt-2">© {new Date().getFullYear()} {profile.name}</p>
-          <p className="mt-2"><a className="link-underline hover:text-ink" href={PHOTO_CREDITS_HREF}>Photo credits</a></p>
         </div>
       </Container>
     </footer>
